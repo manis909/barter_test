@@ -1,0 +1,13 @@
+{
+  "name": "websocket-test",
+  "version": "1.0.0",
+  "description": "Throwaway test to confirm GoDaddy Node.js Hosting supports persistent WebSocket connections",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.22.2",
+    "socket.io": "^4.7.5"
+  }
+}

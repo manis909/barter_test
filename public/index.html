@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>WebSocket Test</title>
+</head>
+<body style="font-family: sans-serif; padding: 40px;">
+  <h2>GoDaddy WebSocket Test</h2>
+  <p>Status: <span id="status" style="font-weight: bold;">connecting...</span></p>
+  <p>Last heartbeat: <span id="heartbeat">none yet</span></p>
+  <p>Heartbeats received: <span id="count">0</span></p>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io();
+    let count = 0;
+
+    socket.on('connect', () => {
+      document.getElementById('status').textContent = 'CONNECTED ✅';
+      document.getElementById('status').style.color = 'green';
+    });
+
+    socket.on('heartbeat', (data) => {
+      count++;
+      document.getElementById('heartbeat').textContent = data.time;
+      document.getElementById('count').textContent = count;
+    });
+
+    socket.on('disconnect', () => {
+      document.getElementById('status').textContent = 'DISCONNECTED ❌';
+      document.getElementById('status').style.color = 'red';
+    });
+
+    socket.on('connect_error', (err) => {
+      document.getElementById('status').textContent = 'CONNECTION ERROR ❌ — ' + err.message;
+      document.getElementById('status').style.color = 'red';
+    });
+  </script>
+</body>
+</html>
